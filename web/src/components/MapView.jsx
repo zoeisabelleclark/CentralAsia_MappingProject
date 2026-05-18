@@ -108,7 +108,7 @@ function Legend({ viewMode, selectedEthnicity }) {
     }
 
     return (
-        <div
+        <div class="legend"
             style={{
                 position: "absolute",
                 bottom: "24px",
@@ -303,8 +303,8 @@ export default function MapView({
                 }`;
         } else if (viewMode === "density") {
             body = `Population density: ${props.population_density != null
-                    ? Number(props.population_density).toFixed(1) + " people/km²"
-                    : "n/a"
+                ? Number(props.population_density).toFixed(1) + " people/km²"
+                : "n/a"
                 }`;
         } else {
             const pct = ethnicityLookup?.[regionKey]?.[selectedEthnicity];

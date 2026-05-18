@@ -21,3 +21,135 @@ button,
 select {
     font: inherit;
 }
+
+.mobile-menu-button,
+.mobile-close-button {
+    display: none;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .mobile-menu-button {
+        display: block;
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 2000;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        background: white;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .sidebar {
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 2500;
+        background: white;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        overflow-y: auto;
+        box-shadow: 6px 0 20px rgba(0, 0, 0, 0.18);
+        position: fixed;
+        width: 86vw;
+        max-width: 360px;
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        width: 86vw;
+        max-width: 360px;
+        height: 100vh;
+        z-index: 3000;
+        transform: translateX(-100%);
+    }
+
+    .mobile-close-button {
+        display: block;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        border: none;
+        background: transparent;
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .map-container,
+    .leaflet-container {
+        width: 100vw;
+        height: 100vh;
+    }
+
+    html,
+    body,
+    #root {
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .app {
+        display: block !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .map-area,
+    .map-wrapper,
+    .map-container,
+    .leaflet-container {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        max-width: none !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .leaflet-control-zoom {
+        position: fixed !important;
+        top: 12px !important;
+        right: 12px !important;
+        left: auto !important;
+        margin: 0 !important;
+        z-index: 1200 !important;
+    }
+
+    .legend,
+    .map-legend {
+        position: fixed !important;
+        right: 12px !important;
+        bottom: 34px !important;
+        left: auto !important;
+        top: auto !important;
+        z-index: 1200 !important;
+        max-width: 220px !important;
+        font-size: 12px !important;
+    }
+
+    .leaflet-bottom.leaflet-right {
+        right: 12px !important;
+        bottom: 12px !important;
+    }
+
+    .map-area {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+    }
+}

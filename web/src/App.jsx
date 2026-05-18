@@ -122,6 +122,7 @@ export default function App() {
     const [viewMode, setViewMode] = useState("ethnicity");
     const [selectedRegion, setSelectedRegion] = useState(null);
     const [activePanel, setActivePanel] = useState("map");
+    const [sidebarOpen, setSidebarOpen] = useState(false);
     const countryConfig = COUNTRY_CONFIG[selectedCountry];
     const countryLabel = countryConfig.label;
     const availableLayers = countryConfig.layers;
@@ -181,7 +182,14 @@ export default function App() {
                 overflow: "hidden",
             }}
         >
-            <aside
+            <button
+                className="mobile-menu-button"
+                onClick={() => setSidebarOpen(true)}
+            >
+                ☰ Controls
+            </button>
+            <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}
+
                 style={{
                     padding: "1.25rem 1.25rem 2rem 1.25rem",
                     borderRight: "1px solid #e5e7eb",
@@ -191,6 +199,12 @@ export default function App() {
                     WebkitOverflowScrolling: "touch",
                 }}
             >
+                <button
+                    className="mobile-close-button"
+                    onClick={() => setSidebarOpen(false)}
+                >
+                    ×
+                </button>
                 <div style={{ marginBottom: "1.25rem" }}>
                     <div style={{ fontSize: "0.82rem", color: "#6b7280", marginBottom: "0.3rem" }}>
                         Mapping project

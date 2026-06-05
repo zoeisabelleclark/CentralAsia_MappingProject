@@ -108,7 +108,7 @@ function Legend({ viewMode, selectedEthnicity }) {
     }
 
     return (
-        <div class="legend"
+        <div className="legend"
             style={{
                 position: "absolute",
                 bottom: "24px",
